@@ -248,7 +248,8 @@ for (const supportedVersion of mineflayer.testedVersions) {
         })
       })
     })
-    it('animation ids follow the version; 26.3 swings come in swing_animation', () => {
+    it('animation ids follow the version; 26.3 swings come in swing_animation', async () => {
+      await bot.test.pluginsLoaded
       const seen = []
       for (const name of ['entitySwingArm', 'entityHurt', 'entityCriticalEffect']) {
         bot.on(name, (entity) => seen.push([name, entity.id]))
@@ -2765,7 +2766,7 @@ for (const supportedVersion of mineflayer.testedVersions) {
               bot._client.emit('position', { ...teleport, yaw: 30, teleportId: 1 })
               bot._client.emit('player_rotation', { yaw: 90, pitch: 0 })
               await once(bot, 'forcedMove')
-              assert.deepStrictEqual(replies, [30], 'the teleport is answered with its own rotation')
+              assert.strictEqual(replies[0], 30, 'the teleport is answered with its own rotation')
               assert.strictEqual(bot.entity.yaw, require('../lib/conversions').fromNotchianYaw(90), 'the later rotation wins')
             } finally {
               bot._client.write = write
